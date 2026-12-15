@@ -208,9 +208,9 @@ export const generateTemplatePdfBlob = async (input: {
   if (!p1) throw new Error("Failed to initialize canvas context");
   p1.drawImage(providerBg, 0, 0, 1608, 1243);
 
-  drawText(p1, provider.provider_name || provider.daycare_name || "", 154, 243, 33);
-  drawText(p1, provider.provider_number || "", 1414, 243, 33);
-  if (provider.provider_alt_id) drawText(p1, provider.provider_alt_id, 1052, 243, 33);
+  drawText(p1, provider.provider_name || provider.daycare_name || "", 154, 234, 33);
+  drawText(p1, provider.provider_number || "", 1414, 234, 33);
+  if (provider.provider_alt_id) drawText(p1, provider.provider_alt_id, 1052, 234, 33);
 
   drawText(p1, child.parent_name, 290, 134, 33);
   drawText(p1, child.family_number, 139, 134, 18);
@@ -220,10 +220,10 @@ export const generateTemplatePdfBlob = async (input: {
   drawText(p1, ageLabel, 866, 176, 33);
   drawText(p1, child.child_id_number, 139, 176, 18);
   drawText(p1, dob, 1052, 176, 28);
-  drawText(p1, monthYear, 270, 467, 33);
+  drawText(p1, monthYear, 270, 459, 33);
 
-  const topY = 694;
-  const ySpacing = 50;
+  const topY = 684;
+  const ySpacing = 47;
   const xFirst = 70;
   const xSpacing = 70;
   for (let i = 1; i <= 6; i++) {
@@ -231,9 +231,10 @@ export const generateTemplatePdfBlob = async (input: {
     drawText(p1, fixed(weekly[i].pm), xFirst + xSpacing, topY + ySpacing * (i - 1), 21);
     drawText(p1, fixed(weekly[i].am + weekly[i].pm), xFirst + xSpacing * 2, topY + ySpacing * (i - 1), 21);
   }
-  drawText(p1, fixed(monthAm), xFirst, topY + 30 + ySpacing * 6, 21);
-  drawText(p1, fixed(monthPm), xFirst + xSpacing, topY + 30 + ySpacing * 6, 21);
-  drawText(p1, fixed(monthTotal), xFirst + xSpacing * 2, topY + 30 + ySpacing * 6, 21);
+  const monthTotalY = 1024;
+  drawText(p1, fixed(monthAm), xFirst, monthTotalY, 21);
+  drawText(p1, fixed(monthPm), xFirst + xSpacing, monthTotalY, 21);
+  drawText(p1, fixed(monthTotal), xFirst + xSpacing * 2, monthTotalY, 21);
 
   // rotate to portrait 1243x1608
   const page1Portrait = makeCanvas(1243, 1608);

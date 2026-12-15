@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { format, parseISO, getDaysInMonth } from "date-fns";
-import { ChevronLeft, ChevronRight, Save, X, AlertTriangle, Printer, Eye, Download } from "lucide-react";
+import { ChevronLeft, ChevronRight, Save, X, AlertTriangle, Printer, Eye, Download, WandSparkles } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { generateTemplatePdfBlob } from "@/lib/templatePdfReport";
 import { validateAttendanceTimes } from "@/lib/attendanceValidation";
@@ -214,6 +214,37 @@ const AttendanceHistory = () => {
         absence_reason: value.trim() ? value : null,
       },
     }));
+  };
+
+  const autoFillDevValues = () => {
+    if (!import.meta.env.DEV) return;
+    if (!selectedChild) {
+      toast.error("Select a child first");
+      return;
+    }
+
+    const devRecords: AttendanceRecord[] = allDays.map((date) => {
+      const dayOfWeek = parseISO(date).getDay();
+      const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+      const isAbsent = !isWeekend && parseISO(date).getDate() === 15;
+      const timestamp = (time: string) => new Date(`${date}T${time}:00`).toISOString();
+
+      return {
+        id: `dev-${date}`,
+        child_id: selectedChild,
+        date,
+        check_in_am: isAbsent ? null : timestamp(isWeekend ? "09:00" : "07:30"),
+        check_out_am: isAbsent || isWeekend ? null : timestamp("08:15"),
+        check_in_pm: isAbsent || isWeekend ? null : timestamp("14:30"),
+        check_out_pm: isAbsent ? null : timestamp(isWeekend ? "14:00" : "17:15"),
+        marked_absent: isAbsent,
+        absence_reason: isAbsent ? "Sick" : null,
+      };
+    });
+
+    setRecords(devRecords);
+    setEdits({});
+    toast.success("Filled sample attendance values for this month (not saved)");
   };
 
   const saveAll = async () => {
@@ -472,6 +503,11 @@ const AttendanceHistory = () => {
       <div className="flex items-center justify-between">
         <h1 className="font-heading text-3xl font-bold">Attendance History</h1>
         <div className="flex items-center gap-2">
+          {import.meta.env.DEV && (
+            <Button variant="outline" onClick={autoFillDevValues} className="gap-2" disabled={loading || !selectedChild}>
+              <WandSparkles className="w-4 h-4" /> Auto fill values
+            </Button>
+          )}
           <Button variant="outline" onClick={openBulkModal} className="gap-2" disabled={loading || bulkLoading || children.length === 0}>
             <Download className="w-4 h-4" /> Bulk Download
           </Button>
