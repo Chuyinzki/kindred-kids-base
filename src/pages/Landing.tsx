@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { APP_NAME, SUPPORT_EMAIL, TRIAL_DAYS } from "@/lib/brand";
+import SupportBlurb from "@/components/SupportBlurb";
 
 const features = [
   {
@@ -156,6 +157,9 @@ const Landing = () => {
               <a href={`mailto:${SUPPORT_EMAIL}`}>
                 <Button size="lg" variant="outline">Talk to Support</Button>
               </a>
+            </div>
+            <div className="mt-6 border-t border-border/70 pt-5">
+              <SupportBlurb />
             </div>
           </div>
         </div>

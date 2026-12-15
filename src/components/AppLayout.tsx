@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import BillingBanner from "@/components/BillingBanner";
 import { toast } from "sonner";
 import { Baby, LayoutDashboard, Users, MonitorSmartphone, LogOut, Settings, History } from "lucide-react";
+import SupportBlurb from "@/components/SupportBlurb";
 
 const AppLayout = ({ children }: { children: React.ReactNode }) => {
   const { user, signOut } = useAuth();
@@ -165,6 +166,9 @@ const AppLayout = ({ children }: { children: React.ReactNode }) => {
             <p>Built for childcare providers who want cleaner attendance records and faster reporting.</p>
             <Link to="/privacy" className="underline underline-offset-2 hover:text-foreground">Privacy</Link>
             <Link to="/terms" className="underline underline-offset-2 hover:text-foreground">Terms</Link>
+          </div>
+          <div className="mt-3">
+            <SupportBlurb />
           </div>
         </div>
       </footer>
