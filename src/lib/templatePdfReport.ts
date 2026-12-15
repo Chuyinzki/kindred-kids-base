@@ -212,14 +212,14 @@ export const generateTemplatePdfBlob = async (input: {
   drawText(p1, provider.provider_number || "", 1414, 234, 33);
   if (provider.provider_alt_id) drawText(p1, provider.provider_alt_id, 1052, 234, 33);
 
-  drawText(p1, child.parent_name, 290, 134, 33);
-  drawText(p1, child.family_number, 139, 134, 18);
-  drawText(p1, child.specialist_tech_no || "", 1419, 134, 18);
+  drawText(p1, child.parent_name, 290, 129, 33);
+  drawText(p1, child.family_number, 139, 129, 18);
+  drawText(p1, child.specialist_tech_no || "", 1419, 129, 18);
 
-  drawText(p1, child.name, 282, 176, 33);
-  drawText(p1, ageLabel, 866, 176, 33);
-  drawText(p1, child.child_id_number, 139, 176, 18);
-  drawText(p1, dob, 1052, 176, 28);
+  drawText(p1, child.name, 282, 171, 33);
+  drawText(p1, ageLabel, 866, 171, 33);
+  drawText(p1, child.child_id_number, 139, 171, 18);
+  drawText(p1, dob, 1052, 171, 28);
   drawText(p1, monthYear, 270, 459, 33);
 
   const topY = 684;
